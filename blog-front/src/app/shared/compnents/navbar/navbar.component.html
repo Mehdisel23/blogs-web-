@@ -1,0 +1,21 @@
+<nav class="navbar">
+  <div class="logo">
+    <a routerLink="/">MyApp</a>
+  </div>
+  <ul class="nav-links">
+    <!-- If user is logged in -->
+    <ng-container *ngIf="isLoggedIn(); else guestLinks">
+      <li><a routerLink="/">Home</a></li>
+      <li><a routerLink="/profile">Profile</a></li>
+      <li><a (click)="logout()">Logout</a></li>
+    </ng-container>
+
+    <!-- If user is NOT logged in -->
+    <ng-template #guestLinks>
+      <li><a routerLink="/">Home</a></li>
+      <li><a routerLink="/login">Login</a></li>
+      <li><a routerLink="/register">Register</a></li>
+    </ng-template>
+  </ul>
+</nav>
+

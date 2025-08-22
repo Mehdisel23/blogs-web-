@@ -1,0 +1,14 @@
+<div class="all">
+  <div class="register-container">
+    <h2>Create an Account</h2>
+    <form  [formGroup]="registerForm" (ngSubmit)="onRegister()" class="register-form">
+      <input type="text" name="name" formControlName ="full_name" placeholder="Full Name" required>
+      <input type="email" name="email" formControlName ="email" placeholder="Email Address" required>
+      <input type="text" name="description" formControlName="description">
+      <input type="password" name="password"  formControlName ="password" placeholder="Password" required>
+      <input type="password" name="password_confirmation" formControlName ="password_confirmation" placeholder="Confirm Password" required>
+      <button type="submit">Register</button>
+    </form>
+    <p class="login-link">Already have an account? <a href="/login">Login</a></p>
+  </div>
+</div>

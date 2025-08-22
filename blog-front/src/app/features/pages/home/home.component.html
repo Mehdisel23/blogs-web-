@@ -1,0 +1,18 @@
+<div class="blog-wrapper">
+  <!-- Loading & error states -->
+  <div *ngIf="loading" class="status">Loading blogs...</div>
+  <div *ngIf="error" class="status error">{{ error }}</div>
+
+  <!-- Blog list -->
+  <div *ngIf="!loading && blogs.length > 0" class="blog-grid">
+    <div *ngFor="let blog of blogs" class="blog-card">
+      <h2 class="title">{{ blog.title }}</h2>
+      <p class="content">{{ blog.content }}</p>
+      <p class="author"><strong>Author:</strong> {{ blog.user.full_name }}</p>
+      <p class="date">{{ blog.date | date: 'mediumDate' }}</p>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!loading && blogs.length === 0" class="status">No blogs found.</div>
+</div>
